@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="一个简单好用的英语单词学习与复习工具">
+  <title>WordFlow · 英语单词学习</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="WordFlow 首页"><span class="brand-mark">W</span><span>WordFlow</span></a>
+      <p class="side-caption">学习空间</p>
+      <button class="nav-item active" data-view="learn"><span>▣</span> 单词学习</button>
+      <button class="nav-item" data-view="review"><span>↻</span> 错词复习 <b id="review-count" class="nav-count">0</b></button>
+      <button class="nav-item" data-view="quiz"><span>✓</span> 每日测试</button>
+      <button class="nav-item" data-view="stats"><span>▥</span> 学习统计</button>
+      <div class="sidebar-bottom"><div class="mini-avatar">加油</div><div><strong>每天进步一点</strong><small>坚持就是胜利</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR DAILY PRACTICE</p><h1 id="page-title">单词学习</h1></div>
+        <div class="top-actions"><span class="streak">🔥 <strong id="streak">0</strong> 天连续学习</span><button class="icon-button" id="theme-toggle" title="切换深色模式" aria-label="切换深色模式">☾</button></div>
+      </header>
+
+      <section class="view active" id="view-learn">
+        <div class="welcome-row"><div><h2>今天也来积累一点词汇吧。</h2><p>循序渐进，让每个单词都真正记住。</p></div><div class="date-chip" id="date-chip"></div></div>
+        <div class="stats-strip">
+          <div class="stat-card"><span>今日已学习</span><strong id="today-learned">0</strong><small>个单词</small></div>
+          <div class="stat-card"><span>掌握单词</span><strong id="mastered-count">0</strong><small>个单词</small></div>
+          <div class="stat-card"><span>待复习</span><strong id="due-count">0</strong><small>个单词</small></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">WORD OF THE DAY</p><h2>今日词汇</h2></div><div class="progress-label"><span id="progress-text">0 / 10</span><div class="progress-track"><i id="daily-progress"></i></div></div></div>
+        <article class="word-card" id="word-card">
+          <div class="word-card-top"><span class="tag" id="word-category">基础词汇</span><span class="word-index" id="word-index">01 / 30</span></div>
+          <div class="word-main"><div><h2 id="word-text">abandon</h2><p class="phonetic" id="word-phonetic">/əˈbændən/</p></div><button class="sound-button" id="speak-button" title="播放发音" aria-label="播放发音">🔊</button></div>
+          <div class="word-meaning" id="word-meaning">放弃；抛弃</div>
+          <div class="word-example"><span>例句 EXAMPLE</span><p id="word-example">Never abandon your dreams.</p><small id="word-translation">永远不要放弃你的梦想。</small></div>
+          <div class="word-actions"><button class="button button-light" id="unknown-button">还不认识</button><button class="button button-primary" id="known-button">认识这个词 <span>→</span></button></div>
+          <div class="card-footer"><button class="text-button" id="prev-button">← 上一个</button><span>使用键盘 ← / → 也可以切换</span><button class="text-button" id="next-button">下一个 →</button></div>
+        </article>
+        <div class="tip-box"><span>💡</span><p><strong>记忆小建议</strong><br>先尝试回忆单词含义，再点击“认识”或“还不认识”。不熟悉的单词会自动进入复习列表。</p></div>
+      </section>
+
+      <section class="view" id="view-review">
+        <div class="welcome-row"><div><h2>把不熟悉的词再过一遍。</h2><p>复习时尽量先回忆，再查看释义。</p></div></div>
+        <div class="review-summary" id="review-summary"></div>
+        <article class="word-card review-card" id="review-card"></article>
+        <div class="empty-state hidden" id="review-empty"><div>🎉</div><h2>暂时没有待复习单词</h2><p>继续学习新词，遇到不熟悉的单词会出现在这里。</p><button class="button button-primary" data-go="learn">去学习新单词</button></div>
+      </section>
+
+      <section class="view" id="view-quiz">
+        <div class="welcome-row"><div><h2>检验一下记忆成果。</h2><p>每轮随机抽取 10 道题，选择正确的中文释义。</p></div></div>
+        <div class="quiz-panel" id="quiz-panel"><div class="quiz-start"><div class="quiz-icon">✍️</div><h2>准备好开始测试了吗？</h2><p>题目来自当前词库，完成后可以查看正确率。</p><button class="button button-primary" id="start-quiz">开始测试</button></div></div>
+      </section>
+
+      <section class="view" id="view-stats">
+        <div class="welcome-row"><div><h2>你的学习记录。</h2><p>每一次练习，都会成为进步的证据。</p></div></div>
+        <div class="stats-strip stats-large"><div class="stat-card"><span>累计学习</span><strong id="stat-total">0</strong><small>个单词</small></div><div class="stat-card"><span>已掌握</span><strong id="stat-mastered">0</strong><small>个单词</small></div><div class="stat-card"><span>测试正确率</span><strong id="stat-accuracy">—</strong><small>答题表现</small></div></div>
+        <div class="history-panel"><div class="section-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>学习概况</h2></div></div><div id="progress-overview"></div></div>
+      </section>
+
+      <footer class="footer">WordFlow · 让英语学习成为一种习惯 <span>学习数据保存在当前浏览器中</span></footer>
+    </main>
+  </div>
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
