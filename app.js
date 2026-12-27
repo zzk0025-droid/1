@@ -1,6 +1,9 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = "wordflow-progress-v1";
+  const ALL_WORDS = [...window.WORDS, ...(window.CET_WORDS || [])];
+  let WORDS = ALL_WORDS;
+  let selectedBank = "all";
   const today = () => new Date().toLocaleDateString("en-CA");
   const freshState = () => ({ learned:{}, review:[], mastered:[], daily:{}, streak:0, lastDay:"", quiz:{correct:0,total:0} });
   let state;
@@ -9,6 +12,18 @@
   let index = 0, reviewIndex = 0, quizQuestions = [], quizIndex = 0, quizCorrect = 0, quizLocked = false;
 
   function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateStats(); }
+  function setWordBank(bank){
+    selectedBank=bank;
+    WORDS=bank==="all"?ALL_WORDS:ALL_WORDS.filter(w=>w.category===bank);
+    index=0;reviewIndex=0;
+    $("word-bank").value=bank;
+    $("word-bank").disabled=false;
+    renderLearn();
+    if($("view-review").classList.contains("active"))renderReview();
+    if($("view-quiz").classList.contains("active"))$("quiz-panel").innerHTML='<div class="quiz-start"><div class="quiz-icon">✍️</div><h2>准备好开始测试了吗？</h2><p>题目来自当前选择的词库。</p><button class="button button-primary" id="start-quiz">开始测试</button></div>';
+    $("start-quiz").onclick=startQuiz;
+  $("word-bank").addEventListener("change",e=>setWordBank(e.target.value));
+  }
   function dayRecord(){ const d=today(); state.daily[d] ||= {learned:0}; return state.daily[d]; }
   function markStudied(word){
     if(!state.learned[word.id]) { state.learned[word.id]=true; dayRecord().learned++; }
@@ -69,6 +84,7 @@
     $("review-next").onclick=()=>{reviewIndex=(reviewIndex+1)%list.length;renderReview();};
   }
   function startQuiz(){
+    if(WORDS.length<4){$("quiz-panel").innerHTML="<p>当前词库单词不足，无法生成测试。</p>";return;}
     quizQuestions=[...WORDS].sort(()=>Math.random()-.5).slice(0,10);quizIndex=0;quizCorrect=0;quizLocked=false;renderQuestion();
   }
   function renderQuestion(){
@@ -114,4 +130,5 @@
   document.addEventListener("click",e=>{const btn=e.target.closest("[data-speak]");if(btn)speak(btn.dataset.speak);});
   document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight"&&$("view-learn").classList.contains("active")){$("next-button").click();}if(e.key==="ArrowLeft"&&$("view-learn").classList.contains("active")){$("prev-button").click();}});
   updateStats();renderLearn();
+  setWordBank("all");
 })();
