@@ -21,8 +21,8 @@
     renderLearn();
     if($("view-review").classList.contains("active"))renderReview();
     if($("view-quiz").classList.contains("active"))$("quiz-panel").innerHTML='<div class="quiz-start"><div class="quiz-icon">✍️</div><h2>准备好开始测试了吗？</h2><p>题目来自当前选择的词库。</p><button class="button button-primary" id="start-quiz">开始测试</button></div>';
-    $("start-quiz").onclick=startQuiz;
-  $("word-bank").addEventListener("change",e=>setWordBank(e.target.value));
+    const startButton=$("start-quiz");
+    if(startButton)startButton.onclick=startQuiz;
   }
   function dayRecord(){ const d=today(); state.daily[d] ||= {learned:0}; return state.daily[d]; }
   function markStudied(word){
@@ -125,6 +125,7 @@
   $("prev-button").onclick=()=>{index=(index-1+WORDS.length)%WORDS.length;renderLearn();};
   $("speak-button").onclick=()=>speak(WORDS[index%WORDS.length].word);
   $("start-quiz").onclick=startQuiz;
+  $("word-bank").addEventListener("change",e=>setWordBank(e.target.value));
   $("theme-toggle").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("wordflow-dark",document.body.classList.contains("dark")?"1":"0");};
   if(localStorage.getItem("wordflow-dark")==="1")document.body.classList.add("dark");
   document.addEventListener("click",e=>{const btn=e.target.closest("[data-speak]");if(btn)speak(btn.dataset.speak);});
