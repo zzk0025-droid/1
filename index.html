@@ -27,7 +27,7 @@
       </header>
 
       <section class="view active" id="view-learn">
-        <div class="welcome-row"><div><h2>今天也来积累一点词汇吧。</h2><p>循序渐进，让每个单词都真正记住。</p></div><div class="date-chip" id="date-chip"></div></div>
+        <div class="welcome-row"><div><h2>今天也来积累一点词汇吧。</h2><p>循序渐进，让每个单词都真正记住。</p></div><div class="learn-controls"><label for="word-bank">选择词库</label><select id="word-bank" class="word-bank"><option value="all">全部词汇</option><option value="基础词汇">基础词汇</option><option value="CET-4">大学英语四级</option><option value="CET-6">大学英语六级</option></select><div class="date-chip" id="date-chip"></div></div></div>
         <div class="stats-strip">
           <div class="stat-card"><span>今日已学习</span><strong id="today-learned">0</strong><small>个单词</small></div>
           <div class="stat-card"><span>掌握单词</span><strong id="mastered-count">0</strong><small>个单词</small></div>
@@ -67,6 +67,7 @@
     </main>
   </div>
   <script src="words.js"></script>
+  <script src="cet-words.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
